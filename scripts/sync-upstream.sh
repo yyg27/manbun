@@ -44,7 +44,8 @@ log=$(mktemp)
 if [ -d tests ] && node --test tests/*.test.js >"$log" 2>&1; then
   echo "Upstream tests pass after the rename."
 else
-  echo "WARNING: upstream tests fail after the rename, see $log" >&2
+  # The csv pandas case also fails on upstream itself when pandas isn't installed.
+  echo "WARNING: upstream tests after the rename: $(grep -hE '^ℹ (pass|fail)' "$log" | tr '\n' ' ')see $log" >&2
 fi
 
 git add -A
