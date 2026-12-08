@@ -57,6 +57,7 @@ node scripts/check-rule-copies.js || echo "WARNING: rule copies drifted, fix AGE
 # Upstream's test script runs tests/, which manbun doesn't ship.
 sed -i 's|"test": "node --test tests/\*.test.js \&\& |"test": "node scripts/check-rule-copies.js \&\& |' package.json
 git add -A
-left=$(git grep -il -e ponytail -e dietrichgebert -- "${OURS[@]/#/:!}" || true)
+# The OpenClaw skill is built from our SKILL.md, so it quotes the same lines.
+left=$(git grep -il -e ponytail -e dietrichgebert -- "${OURS[@]/#/:!}" ':!.openclaw/skills/manbun/SKILL.md' || true)
 [ -z "$left" ] || { echo "Still mentions upstream:" >&2; echo "$left" >&2; }
 echo "Merge staged. Review with 'git diff --cached $ours', then 'git commit'."

@@ -26,7 +26,8 @@ const RULES = [
 ];
 
 const files = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' })
-  .split('\n').filter((f) => f && f !== 'scripts/brand.js');
+  // .openclaw/skills is generated from the branded sources afterwards.
+  .split('\n').filter((f) => f && f !== 'scripts/brand.js' && !f.startsWith('.openclaw/skills/'));
 const left = [];
 for (const rel of files) {
   const file = path.join(root, rel);
