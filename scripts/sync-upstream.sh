@@ -13,6 +13,7 @@ OURS=(
   .agents/rules/manbun.md .clinerules/manbun.md .cursor/rules/manbun.mdc
   .kiro/steering/manbun.md .qoder/rules/manbun.md .windsurf/rules/manbun.md
   skills/manbun/SKILL.md assets/manbun-logo.svg assets/social-preview-manbun.png
+  assets/codex-icon.png assets/logo.png
   scripts/sync-upstream.sh
 )
 # Upstream parts manbun doesn't ship (removed in "chore: remove bloat").
@@ -49,6 +50,11 @@ fi
 git add -A
 git rm -rqf --ignore-unmatch -- "${DROP[@]}"
 git checkout "$ours" -- "${OURS[@]}"
+# OpenClaw ships a generated copy of the rules: rebuild it from ours, then check every copy.
+node scripts/build-openclaw-skills.js >/dev/null
+node scripts/check-rule-copies.js || echo "WARNING: rule copies drifted, fix AGENTS.md / SKILL.md before committing." >&2
+# Upstream's test script runs tests/, which manbun doesn't ship.
+sed -i 's|"test": "node --test tests/\*.test.js \&\& |"test": "node scripts/check-rule-copies.js \&\& |' package.json
 git add -A
 left=$(git grep -il -e ponytail -e dietrichgebert -- "${OURS[@]/#/:!}" || true)
 [ -z "$left" ] || { echo "Still mentions upstream:" >&2; echo "$left" >&2; }
