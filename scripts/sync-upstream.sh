@@ -13,6 +13,7 @@ OURS=(
   .agents/rules/manbun.md .clinerules/manbun.md .cursor/rules/manbun.mdc
   .kiro/steering/manbun.md .qoder/rules/manbun.md .windsurf/rules/manbun.md
   skills/manbun/SKILL.md assets/manbun-logo.svg assets/social-preview-manbun.png
+  scripts/sync-upstream.sh
 )
 # Upstream parts manbun doesn't ship (removed in "chore: remove bloat").
 DROP=(benchmarks examples tests i18n assets README.es.md README.ko.md .env.example .github/workflows)
