@@ -4,13 +4,13 @@
     "sessionStart": [
       {
         "command": "node \"MANBUN_DIR/hooks/manbun-activate.js\"",
-        "timeout": 5
+        "timeout": 15
       }
     ],
     "beforeSubmitPrompt": [
       {
         "command": "node \"MANBUN_DIR/hooks/manbun-mode-tracker.js\"",
-        "timeout": 5
+        "timeout": 15
       }
     ]
   }

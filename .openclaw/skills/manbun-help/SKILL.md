@@ -14,9 +14,9 @@ write flag files, or persist anything.
 
 | Level | Trigger | What change |
 |-------|---------|-------------|
-| **Lite** | `/manbun lite` | Build what's asked, name the lazier alternative in one line. |
-| **Full** | `/manbun` | The ladder enforced: YAGNI → stdlib → native → one line → minimum. Default. |
-| **Ultra** | `/manbun ultra` | YAGNI extremist. Deletion before addition. Challenges requirements before building. |
+| **Lite** | `/manbun lite` | Build what was asked, name the smaller option in one line. |
+| **Full** | `/manbun` | The smallest complete change, a check where the logic needs one, and a reply that names what was skipped and any risk. Default. |
+| **Ultra** | `/manbun ultra` | Also questions the request and pushes back before building. |
 
 Level sticks until changed or session end.
 
@@ -24,21 +24,27 @@ Level sticks until changed or session end.
 
 | Skill | Trigger | What it does |
 |-------|---------|--------------|
-| **manbun** | `/manbun` | Lazy mode itself. Simplest solution that works. |
-| **manbun-review** | `/manbun-review` | Over-engineering review: `L42: yagni: factory, one product. Inline.` |
-| **manbun-audit** | `/manbun-audit` | Whole-repo over-engineering audit: ranked list of what to delete. |
-| **manbun-debt** | `/manbun-debt` | Harvest `manbun:` shortcut comments into a tracked ledger. |
+| **manbun** | `/manbun` | Lazy mode itself: least new code, clear replies that name skipped work and risks. |
+| **manbun-review** | `/manbun-review` | Quality review of a diff: bugs, security, load, missing tests, speed, what to cut. Each finding says what goes wrong and how to fix it. |
+| **manbun-audit** | `/manbun-audit` | The same quality review for the whole repo, ranked. |
+| **manbun-debt** | `/manbun-debt` | Harvest `shortcut:` comments into a tracked ledger. |
 | **manbun-gain** | `/manbun-gain` | Measured-impact scoreboard: less code, less cost, more speed. |
 | **manbun-help** | `/manbun-help` | This card. |
 
-Codex uses `@manbun`, `@manbun-review`, and `@manbun-help`; Claude Code
-and OpenCode use the slash-command forms above (OpenCode ships all six as
-slash commands).
+In Codex CLI and the IDE extension, invoke skills with `$manbun:manbun`,
+`$manbun:manbun-review`, or `$manbun:manbun-help`. Claude Code and OpenCode use the
+slash-command forms above (OpenCode ships all six as slash commands).
 
 ## Deactivate
 
 Say "stop manbun" or "normal mode". Resume anytime with `/manbun`.
 `/manbun off` also works.
+
+## Band (Claude Code)
+
+`/manbun band` hides the band above the prompt, the same command brings it back.
+`/manbun band on` and `/manbun band off` set it directly. The level stays.
+`/manbun band import` adds your past Claude Code sessions (cost, agent time, tokens) to the board.
 
 ## Configure Default Mode
 

@@ -21,6 +21,14 @@ export const readQuietStartup = getQuietStartup;
 const RUNTIME_MODE_LIST = RUNTIME_MODES.join("|");
 const MANBUN_COMMAND_DESCRIPTION = `Set mode: ${RUNTIME_MODE_LIST}. Commands: status, default <mode>`;
 
+// Every item is a complete command: pi submits on Enter, so a bare "default" would run without a mode.
+// Values only: per-level descriptions would be a second copy of the Levels table in SKILL.md.
+export function completeManbunArgs(prefix) {
+  const typed = String(prefix || "").trimStart();
+  const values = [...RUNTIME_MODES, "status", ...RUNTIME_MODES.map((m) => `default ${m}`)].filter((v) => v.startsWith(typed));
+  return values.length ? values.map((value) => ({ value, label: value })) : null;
+}
+
 export function resolveSessionMode(entries, fallbackMode = DEFAULT_MODE) {
   const fallback = normalizePersistedMode(fallbackMode) || DEFAULT_MODE;
   if (!Array.isArray(entries)) return fallback;
@@ -36,11 +44,13 @@ export function resolveSessionMode(entries, fallbackMode = DEFAULT_MODE) {
   return fallback;
 }
 
-export function parseManbunCommand(text, defaultMode = DEFAULT_MODE) {
+export function parseManbunCommand(text, defaultMode = DEFAULT_MODE, currentMode = null) {
   const fallback = normalizePersistedMode(defaultMode) || DEFAULT_MODE;
   const normalizedText = String(text || "").trim().toLowerCase();
 
   if (!normalizedText) {
+    // Bare /manbun switches manbun on, or reports the level when it already is (#639).
+    if (currentMode && currentMode !== "off") return { type: "status" };
     return { type: "set-mode", mode: fallback === "off" ? "full" : fallback };
   }
 
@@ -78,7 +88,7 @@ export default function manbunExtension(pi) {
     let theme;
     try { theme = c.ui.theme; if (!theme?.fg) return; } catch { return; }
     if (currentMode === "off") {
-      c.ui.setStatus("manbun", "");
+      c.ui.setStatus("manbun", undefined);
       return;
     }
     const levelIcons = { lite: "🌿", full: "⚡", ultra: "🔥" };
@@ -102,19 +112,23 @@ export default function manbunExtension(pi) {
     const normalized = String(args || "").trim();
     const message = normalized ? `${skillName} ${normalized}` : skillName;
 
+    // pi.sendUserMessage does not expand skill commands on its own, so without
+    // expandPromptTemplates the alias lands as the literal text
+    // "/skill:manbun-review" and the skill body never reaches the agent.
     if (ctx?.isIdle?.() === false) {
-      pi.sendUserMessage(message, { deliverAs: "followUp" });
+      pi.sendUserMessage(message, { expandPromptTemplates: true, deliverAs: "followUp" });
       ctx?.ui?.notify?.(`${skillName} queued as follow-up.`, "info");
       return;
     }
 
-    pi.sendUserMessage(message);
+    pi.sendUserMessage(message, { expandPromptTemplates: true });
   };
 
   pi.registerCommand("manbun", {
     description: MANBUN_COMMAND_DESCRIPTION,
+    getArgumentCompletions: (prefix) => completeManbunArgs(prefix),
     handler: async (args, ctx) => {
-      const parsed = parseManbunCommand(args, configuredDefaultMode);
+      const parsed = parseManbunCommand(args, configuredDefaultMode, currentMode);
 
       if (parsed.type === "status") {
         ctx?.ui?.notify?.(`Manbun: current ${currentMode} • default ${configuredDefaultMode}`, "info");
@@ -148,48 +162,60 @@ export default function manbunExtension(pi) {
 
   pi.registerCommand("manbun-review", {
     description: "Run /skill:manbun-review",
-    handler: (_args, ctx) => sendAlias("/skill:manbun-review", "", ctx),
+    handler: (args, ctx) => sendAlias("/skill:manbun-review", args, ctx),
   });
 
   pi.registerCommand("manbun-audit", {
     description: "Run /skill:manbun-audit",
-    handler: (_args, ctx) => sendAlias("/skill:manbun-audit", "", ctx),
+    handler: (args, ctx) => sendAlias("/skill:manbun-audit", args, ctx),
   });
 
   pi.registerCommand("manbun-gain", {
     description: "Run /skill:manbun-gain",
-    handler: (_args, ctx) => sendAlias("/skill:manbun-gain", "", ctx),
+    handler: (args, ctx) => sendAlias("/skill:manbun-gain", args, ctx),
   });
 
   pi.registerCommand("manbun-debt", {
     description: "Run /skill:manbun-debt",
-    handler: (_args, ctx) => sendAlias("/skill:manbun-debt", "", ctx),
+    handler: (args, ctx) => sendAlias("/skill:manbun-debt", args, ctx),
   });
 
   pi.registerCommand("manbun-help", {
     description: "Run /skill:manbun-help",
-    handler: (_args, ctx) => sendAlias("/skill:manbun-help", "", ctx),
+    handler: (args, ctx) => sendAlias("/skill:manbun-help", args, ctx),
   });
 
-  pi.on("input", async (event) => {
+  pi.on("input", async (event, ctx) => {
     if (event?.source === "extension") return;
 
     const text = String(event?.text || "");
     if (currentMode !== "off" && isDeactivationCommand(text)) {
-      setMode("off");
+      setMode("off", ctx);
     }
   });
 
-  pi.on("session_start", async (_event, ctx) => {
+  const restoreSessionMode = (ctx) => {
     const entries = ctx?.sessionManager?.getBranch?.() || ctx?.sessionManager?.getEntries?.() || [];
-    configuredDefaultMode = getDefaultMode();
-    hideStatus = getHideStatus();
     currentMode = resolveSessionMode(entries, configuredDefaultMode);
     syncStatus(ctx);
+  };
+
+  pi.on("session_start", async (_event, ctx) => {
+    configuredDefaultMode = getDefaultMode();
+    hideStatus = getHideStatus();
+    restoreSessionMode(ctx);
     if (!getQuietStartup()) {
       ctx?.ui?.notify?.(`Manbun loaded: ${currentMode}`, "info");
     }
   });
+
+  // Both hosts emit session_tree. Pi re-emits session_start on /new, /resume and
+  // /fork; OMP emits session_switch and session_branch instead.
+  for (const eventName of ["session_tree", "session_switch", "session_branch"]) {
+    pi.on(eventName, async (_event, ctx) => {
+      restoreSessionMode(ctx);
+    });
+  }
 
   pi.on("agent_start", async (_event, ctx) => {
     isActive = true;
@@ -202,10 +228,27 @@ export default function manbunExtension(pi) {
   });
 
   pi.on("before_agent_start", async (event) => {
-    if (!currentMode || currentMode === "off") return;
+    if (!currentMode || currentMode === "off") {
+      // Clear a stale section when the mode is off so a previous turn does not linger (#953).
+      if (event?.systemPromptOptions?.sections) delete event.systemPromptOptions.sections.manbun;
+      return;
+    }
+    const instructions = getManbunInstructions(currentMode);
+    // Prefer structured sections so Pi can keep the cached prefix when other
+    // extensions change their own section (#953). Fall back to replacement
+    // for older Pi versions without systemPromptOptions.sections.
+    const sections = event?.systemPromptOptions?.sections;
+    if (sections && typeof sections === "object") {
+      sections.manbun = instructions;
+      return;
+    }
+    // OMP passes the system prompt as an array of parts; keep it one (#776).
+    if (Array.isArray(event?.systemPrompt)) {
+      return { systemPrompt: [...event.systemPrompt, instructions] };
+    }
     // Guard a null/undefined event or a missing systemPrompt: don't crash, and
     // don't prepend the literal string "undefined" to the prompt (#439, #440).
     const base = event?.systemPrompt ? `${event.systemPrompt}\n\n` : "";
-    return { systemPrompt: `${base}${getManbunInstructions(currentMode)}` };
+    return { systemPrompt: `${base}${instructions}` };
   });
 }

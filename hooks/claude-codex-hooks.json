@@ -6,8 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/manbun-activate.js\"",
-            "timeout": 5,
+            "command": "node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/manbun-activate.js'))\"",
+            "timeout": 15,
             "statusMessage": "Loading manbun mode..."
           }
         ]
@@ -18,8 +18,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/manbun-subagent.js\"",
-            "timeout": 5,
+            "command": "node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/manbun-subagent.js'))\"",
+            "timeout": 15,
             "statusMessage": "Loading manbun mode..."
           }
         ]
@@ -30,8 +30,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/manbun-mode-tracker.js\"",
-            "timeout": 5,
+            "command": "node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/manbun-mode-tracker.js'))\"",
+            "timeout": 15,
             "statusMessage": "Tracking manbun mode..."
           }
         ]

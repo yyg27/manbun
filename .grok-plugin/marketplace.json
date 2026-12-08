@@ -9,7 +9,7 @@
     {
       "name": "manbun",
       "description": "Forces the laziest solution that works. YAGNI, stdlib first, one line over fifty.",
-      "source": "./",
+      "source": "./skills",
       "category": "productivity"
     }
   ]

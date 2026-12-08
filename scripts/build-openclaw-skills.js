@@ -17,11 +17,11 @@ const ROOT = path.join(__dirname, '..');
 const HOMEPAGE = 'https://github.com/yyg27/manbun';
 
 const DESCRIPTIONS = {
-  'manbun': 'Lazy senior dev mode for any coding task (write, refactor, fix, review): YAGNI, stdlib first, no unrequested abstractions. Not for non-coding requests.',
-  'manbun-review': 'Review a diff for over-engineering. Finds what to delete: reinvented stdlib, needless deps, speculative abstractions. One line per finding.',
-  'manbun-audit': 'Audit the whole repo for over-engineering. A ranked list of what to delete, simplify, or replace with stdlib or native features.',
-  'manbun-debt': 'Harvest every manbun: shortcut comment into one debt ledger, so deferrals get tracked instead of forgotten. One-shot report.',
-  'manbun-gain': 'Show manbun measured impact as a scoreboard: less code, less cost, more speed, from the benchmark medians. One-shot display.',
+  'manbun': 'Lazy senior dev mode for any coding task: the smallest change that fully solves it, and a reply a busy human understands in one read.',
+  'manbun-review': 'Quality review of a diff: bugs, security, real load, missing tests, speed, and what to delete. Each finding says what goes wrong and how to fix it.',
+  'manbun-audit': 'Quality audit of the whole repo: bugs, security, real load, missing tests, speed, and what to delete. Most important first.',
+  'manbun-debt': 'Harvest every shortcut: comment into one debt ledger, so deferrals get tracked instead of forgotten. One-shot report.',
+  'manbun-gain': 'Show manbun measured impact as a scoreboard: less code, less cost, more speed, from the agentic benchmark averages. One-shot display.',
   'manbun-help': "Quick reference for manbun's modes, skills, and commands. One-shot display.",
 };
 

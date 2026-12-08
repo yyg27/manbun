@@ -1,6 +1,6 @@
 ---
 name: manbun-gain
-description: "Show manbun measured impact as a scoreboard: less code, less cost, more speed, from the benchmark medians. One-shot display."
+description: "Show manbun measured impact as a scoreboard: less code, less cost, more speed, from the agentic benchmark averages. One-shot display."
 homepage: https://github.com/yyg27/manbun
 license: MIT
 ---
@@ -10,24 +10,29 @@ license: MIT
 Display this scoreboard when invoked. One-shot: do NOT change mode, write flag
 files, or persist anything.
 
-The figures are the published benchmark medians (5 everyday tasks: email
-validator, debounce, CSV sum, countdown timer, rate limiter; three models:
-Haiku, Sonnet, Opus). They are measured, not computed from the current repo.
-Source: `benchmarks/` and the README.
+The figures are the published agentic benchmark of Manbun 5: headless Claude
+Code (Opus 5.5, default effort) on 39 tasks (feature tickets in a real FastAPI +
+React repo, bug fixes, security and privacy cases, small apps), 5 runs each,
+against the same agent without the skill. 18 of the tasks have hidden checks
+for correctness and safety. Each figure is the geometric mean of the per-task
+medians. They are measured, not computed from the current repo.
+Source: `benchmarks/results/2026-10-07-agentic.md` and the README.
 
 ## Scoreboard
 
-Render plain ASCII bars. The bar length shows the measured range; the label
-carries the exact figure:
+Render plain ASCII bars. The bar length shows manbun as a share of the
+no-skill baseline; the label carries the exact figure:
 
 ```
-  manbun gain                     benchmark median · 5 tasks · 3 models
+  manbun gain           benchmark · 39 tasks × 5 runs · Opus 5.5
 
-  Lines of code   no-skill  ████████████████████  100%
-                  manbun  ██▌·················    6–20%   ▼ 80–94%
-  Cost            no-skill  ████████████████████  100%
-                  manbun  █████▌··············   23–53%  ▼ 47–77%
-  Speed           manbun  ▸ 3–6× faster
+  no-skill        ████████████████████  100%
+  Lines of code   █████████···········   47%   ▼ 53%
+  Output tokens   ███████████·········   55%   ▼ 45%
+  Cost            ███████████████·····   74%   ▼ 26%
+  Time            ████████████········   59%   ▼ 41%
+  Hidden checks passed   97%  (no-skill 96%)
+  Tests where the logic needs one   98%  (no-skill 68%)
 
   This repo:  /manbun-debt  (shortcuts you deferred)
               /manbun-audit (what's still cuttable)
@@ -35,7 +40,7 @@ carries the exact figure:
 
 ## Honesty boundary
 
-These are benchmark medians, not this repo. NEVER print a per-repo savings
+These are benchmark averages, not this repo. NEVER print a per-repo savings
 number ("you saved X lines/tokens here"): the unbuilt version was never
 written, so there is no real baseline to subtract from in a live repo. The
 only real per-repo figures come from `/manbun-debt` (a counted ledger), and
@@ -44,4 +49,3 @@ this card points there instead of inventing one.
 ## Boundaries
 
 One-shot display. Edits nothing, changes no mode.
-"stop manbun" or "normal mode": revert.
