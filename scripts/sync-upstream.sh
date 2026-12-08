@@ -33,6 +33,8 @@ for f in "${renamed[@]}"; do
   mkdir -p "$(dirname "$n")"
   git mv -f "$f" "$n"
 done
+# git mv leaves the old folders behind empty; the plugins would list them as skills.
+find . -depth -type d -empty -iname '*ponytail*' -not -path './.git/*' -delete
 git ls-files -z | xargs -0 grep -IlZ -i -e ponytail -e dietrichgebert 2>/dev/null \
   | xargs -0 -r sed -i 's/Ponytail/Manbun/g; s/ponytail/manbun/g; s/PONYTAIL/MANBUN/g; s/DietrichGebert/yyg27/g; s/dietrichgebert/yyg27/g'
 
@@ -48,6 +50,6 @@ git add -A
 git rm -rqf --ignore-unmatch -- "${DROP[@]}"
 git checkout "$ours" -- "${OURS[@]}"
 git add -A
-left=$(git grep -il -e ponytail -e dietrichgebert -- ':!README.md' ':!AGENTS.md' ':!scripts/sync-upstream.sh' || true)
+left=$(git grep -il -e ponytail -e dietrichgebert -- "${OURS[@]/#/:!}" || true)
 [ -z "$left" ] || { echo "Still mentions upstream:" >&2; echo "$left" >&2; }
 echo "Merge staged. Review with 'git diff --cached $ours', then 'git commit'."
