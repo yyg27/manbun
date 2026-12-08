@@ -1,6 +1,6 @@
 ---
 name: manbun
-description: "Lazy senior dev mode for any coding task: the smallest change that fully solves it, and a reply a busy human understands in one read."
+description: "Senior dev mode for any coding task: the smallest correct change, a short plan and the why before the code, and a stop before costly choices."
 homepage: https://github.com/yyg27/manbun
 license: MIT
 ---

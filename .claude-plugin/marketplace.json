@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "manbun",
-  "description": "Lazy senior dev mode for AI agents. The best code is the code you never wrote.",
+  "description": "Senior dev mode that writes the smallest correct change and explains why before the code: YAGNI, stdlib first, surgical diffs, and a stop to ask before costly or destructive choices.",
   "owner": {
     "name": "Dietrich Gebert",
     "url": "https://github.com/yyg27"

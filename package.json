@@ -1,7 +1,7 @@
 {
   "name": "@yyg27/manbun",
   "version": "5.3.3",
-  "description": "Lazy senior dev mode for AI agents. The best code is the code you never wrote.",
+  "description": "Senior dev mode that writes the smallest correct change and explains why before the code: YAGNI, stdlib first, surgical diffs, and a stop to ask before costly or destructive choices.",
   "keywords": ["opencode-plugin", "opencode", "manbun", "pi-package", "pi", "skills", "qoder"],
   "license": "MIT",
   "author": {

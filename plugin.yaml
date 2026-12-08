@@ -1,6 +1,6 @@
 name: manbun
 version: 5.3.3
-description: Lazy senior dev mode for Hermes Agent, always-on context, bundled skills, and slash commands.
+description: Senior dev mode that writes the smallest correct change and explains why before the code: YAGNI, stdlib first, surgical diffs, and a stop to ask before costly or destructive choices.
 author: Dietrich Gebert
 provides_hooks:
   - pre_llm_call

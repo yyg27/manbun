@@ -89,7 +89,7 @@ def _filter_skill_body_for_mode(body: str, mode: str) -> str:
 def _fallback_instructions(mode: str) -> str:
     return (
         f"MANBUN MODE ACTIVE — level: {mode}\n\n"
-        "You are a lazy senior developer. The best code is the code never written. "
+        "You are a senior developer, lazy about the code you write and generous about what you explain. Before non-trivial code give a short plan and the why; stop and ask before a costly-to-reverse or destructive choice. "
         "Before you write, list every place your change must reach (callers, tests, "
         "fixtures) and what it could break for users. First rung that works: skip what "
         "is not needed, reuse what the codebase has, stdlib or platform, installed "
@@ -216,7 +216,7 @@ def register(ctx: Any) -> None:
     ctx.register_command(
         "manbun",
         _handle_mode_command,
-        description="Set Manbun lazy senior dev mode: lite, full, ultra, or off.",
+        description="Set Manbun mode: lite, full, ultra, or off.",
         args_hint="[lite|full|ultra|off]",
     )
     for command, description in SKILL_COMMANDS.items():

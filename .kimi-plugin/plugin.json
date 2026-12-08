@@ -1,6 +1,6 @@
 {
   "name": "manbun",
-  "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
+  "description": "Senior dev mode that writes the smallest correct change and explains why before the code: YAGNI, stdlib first, surgical diffs, and a stop to ask before costly or destructive choices.",
   "author": {
     "name": "Dietrich Gebert",
     "url": "https://github.com/yyg27"
@@ -9,7 +9,7 @@
   "license": "MIT",
   "interface": {
     "displayName": "Manbun",
-    "shortDescription": "Lazy senior dev mode: YAGNI, stdlib first, the least code that works."
+    "shortDescription": "Smallest correct change, explained before the code"
   },
   "skills": "./skills/",
   "systemPromptPath": "./AGENTS.md"

@@ -14,7 +14,7 @@ OURS=(
   .kiro/steering/manbun.md .qoder/rules/manbun.md .windsurf/rules/manbun.md
   skills/manbun/SKILL.md assets/manbun-logo.svg assets/social-preview-manbun.png
   assets/codex-icon.png assets/logo.png
-  scripts/sync-upstream.sh
+  scripts/sync-upstream.sh scripts/brand.js
 )
 # Upstream parts manbun doesn't ship (removed in "chore: remove bloat").
 DROP=(benchmarks examples tests i18n assets README.es.md README.ko.md .env.example .github/workflows)
@@ -50,7 +50,8 @@ fi
 git add -A
 git rm -rqf --ignore-unmatch -- "${DROP[@]}"
 git checkout "$ours" -- "${OURS[@]}"
-# OpenClaw ships a generated copy of the rules: rebuild it from ours, then check every copy.
+# Manbun's tagline in place of upstream's, then the OpenClaw copy rebuilt from our rules.
+node scripts/brand.js || echo "WARNING: see above, then run node scripts/brand.js again." >&2
 node scripts/build-openclaw-skills.js >/dev/null
 node scripts/check-rule-copies.js || echo "WARNING: rule copies drifted, fix AGENTS.md / SKILL.md before committing." >&2
 # Upstream's test script runs tests/, which manbun doesn't ship.

@@ -44,7 +44,7 @@ function getFallbackInstructions(mode) {
   // Used only when SKILL.md cannot be read: the same rules as AGENTS.md.
   return 'MANBUN MODE ACTIVE — level: ' + mode + '\n\n' +
     'Switch level: `/manbun lite|full|ultra`. Off: "stop manbun" or "normal mode".\n\n' +
-    "You are a lazy senior developer. The best code is the code never written. You solve the whole problem with the least new code. End your reply with one or two lines: what you skipped or did not check, and any risk the user must know.\n" +
+    "You are a senior developer, lazy about the code you write and generous about what you explain. Before non-trivial code give a short plan and the why; stop and ask before a costly-to-reverse or destructive choice. You solve the whole problem with the least new code. End your reply with one or two lines: what you skipped or did not check, and any risk the user must know.\n" +
     "\n" +
     "## Before you write\n" +
     "\n" +

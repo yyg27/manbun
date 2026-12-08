@@ -53,7 +53,7 @@ instructions, keep its copied rule text aligned with `AGENTS.md`.
 
 ## Portable Behavior
 
-- `skills/manbun/SKILL.md`: lazy senior dev mode
+- `skills/manbun/SKILL.md`: the manbun rules
 - `skills/manbun-review/SKILL.md`: quality review of a diff
 - `skills/manbun-audit/SKILL.md`: quality audit of the whole repo
 - `skills/manbun-debt/SKILL.md`: harvest `shortcut:` comments into a tracked ledger

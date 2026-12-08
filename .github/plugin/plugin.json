@@ -1,6 +1,6 @@
 {
   "name": "manbun",
-  "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
+  "description": "Senior dev mode that writes the smallest correct change and explains why before the code: YAGNI, stdlib first, surgical diffs, and a stop to ask before costly or destructive choices.",
   "version": "5.3.3",
   "author": {
     "name": "Dietrich Gebert",

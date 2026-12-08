@@ -1,7 +1,7 @@
 {
   "name": "manbun",
   "version": "5.3.3",
-  "description": "Lazy senior dev mode. Forces the simplest, shortest solution that actually works: YAGNI, stdlib first, no unrequested abstractions.",
+  "description": "Senior dev mode that writes the smallest correct change and explains why before the code: YAGNI, stdlib first, surgical diffs, and a stop to ask before costly or destructive choices.",
   "author": {
     "name": "Dietrich Gebert",
     "url": "https://github.com/yyg27"
@@ -14,7 +14,7 @@
   "hooks": "./hooks/claude-codex-hooks.json",
   "interface": {
     "displayName": "Manbun",
-    "shortDescription": "Lazy senior developer mode",
+    "shortDescription": "Smallest correct change, explained before the code",
     "longDescription": "Prefer YAGNI, the standard library, native platform features, and the smallest correct implementation.",
     "developerName": "Dietrich Gebert",
     "category": "Productivity",

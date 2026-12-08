@@ -1,5 +1,5 @@
 ---
-title: Manbun, lazy senior dev mode
+title: Manbun mode
 inclusion: always
 ---
 # AGENTS.md — Manbun mode

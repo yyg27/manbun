@@ -1,5 +1,5 @@
 ---
-description: Manbun, lazy senior dev mode. Always pick the simplest solution that works.
+description: Manbun mode. Always pick the simplest solution that works.
 globs:
 alwaysApply: true
 ---
