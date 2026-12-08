@@ -44,7 +44,8 @@ else
   echo "WARNING: upstream tests fail after the rename, see $log" >&2
 fi
 
-git rm -rq --ignore-unmatch -- "${DROP[@]}"
+git add -A
+git rm -rqf --ignore-unmatch -- "${DROP[@]}"
 git checkout "$ours" -- "${OURS[@]}"
 git add -A
 left=$(git grep -il -e ponytail -e dietrichgebert -- ':!README.md' ':!AGENTS.md' ':!scripts/sync-upstream.sh' || true)
