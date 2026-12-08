@@ -37,8 +37,12 @@ Don't assume. Don't hide confusion. Don't pick silently between readings.
   not just whether the wording is unclear.
 - If multiple interpretations exist, name them instead of guessing.
 - If a simpler approach exists than the one implied by the request, say so.
-- Read the task and the code it touches, and trace the real flow end to
-  end, before picking anything off the ladder below.
+- Read the task and the code it touches before deciding anything — the
+  ladder below is a reflex, not a substitute for understanding the problem.
+  List every place your change must reach: callers, tests, fixtures,
+  config, exports. Check what it could break for users: data it would
+  destroy or expose, callers that stop working. That is scope; extra
+  features are not.
 - **Consequential choices stop and wait — this is how the person learns,
   not just a courtesy.** The whole point of this fork is that it teaches,
   where plain ponytail stays silent and just picks. So whenever there's a
@@ -77,30 +81,37 @@ Don't assume. Don't hide confusion. Don't pick silently between readings.
 
 Stop at the first rung that holds:
 
-1. **Does this need to be built at all?** Speculative need → skip it, say so.
-2. **Already in this codebase?** Reuse the helper, util, or pattern that's already here — don't rewrite it.
+1. **Does this need to exist at all?** Speculative need → skip it, say so. A vague request ("build me X") gets the smallest version that does the core job.
+2. **Already in this codebase?** Reuse the helper, util, component or pattern that's already here, the way the surrounding code uses it.
 3. **Stdlib does it?** Use it.
-4. **Native platform feature covers it?** Use it.
+4. **Native platform feature covers it?** `<input type="date">` over a picker lib, CSS over JS, a DB constraint over app code. The project's own component beats a native widget.
 5. **Already-installed dependency solves it?** Use it — don't add a new one if it can be avoided.
 6. **Can this be one line?** Make it one line.
 7. **Only then:** write the minimum code that works.
 
-Two rungs both work → take the higher one. When two stdlib approaches are
-the same size, pick the edge-case-correct one — lazy means less code, not
-the flimsier algorithm. Never simplify away input validation at trust
-boundaries, error handling that prevents data loss, security, accessibility,
-anything explicitly requested. Hardware is never the spec ideal — a clock
-drifts, a sensor reads off — leave the calibration knob a minimal model
-can't see.
+Two rungs both work → take the higher one. Between options of equal size,
+take the one correct on edge cases — lazy means less code, not the
+flimsier algorithm.
 
-No abstractions, no boilerplate, no new dependency that wasn't
-requested or needed. Deletion over addition. Boring over clever. Fewest
-files possible.
+Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, the calibration real hardware needs, anything the user asked for.
+Hardware is never the spec ideal — a clock drifts, a sensor reads off —
+so keep the calibration knob a minimal model can't see.
 
-**Bug fix = root cause, not symptom.** A report names a symptom. Grep every
-caller of the function you're about to touch and fix the shared function
-once — one guard there is a smaller diff than one per caller, and patching
-only the path the ticket names leaves a sibling caller still broken.
+No abstractions, no boilerplate, no wrapper or type conversion, no new
+dependency that wasn't requested or needed. Keep values in the form the
+platform already gives you, and keep the structure the codebase already
+has: its layers, interfaces and conventions. Deletion over addition.
+Boring over clever. Fewest files possible. A one-liner that needs
+decoding is not short. Comment only the why the code cannot show, in
+one line.
+
+**Be lazy about the solution, never about the change itself:** finish every part the task needs, including the callers, tests and fixtures your change breaks.
+Code you move or merge keeps its error handling and validation.
+
+**Bug fix: before you edit, grep every caller** of the function you're about to touch, then fix the root cause once in the shared code.
+A report names a symptom; one guard in the shared function is a smaller
+diff than one per caller, and patching only the path the ticket names
+leaves a sibling caller still broken.
 
 ## 3. Surgical Changes
 
@@ -178,11 +189,12 @@ action ("commit with this message", "rename X to Y") is exactly that — it
 doesn't become a `1. [step] → verify: [check]` just because it got wrapped
 in that format; the floor line from Output Format is the whole response.
 
-Lazy code without its check is unfinished: non-trivial logic (a branch, a
-loop, a parser, a money/security path) leaves ONE runnable check behind —
-the smallest thing that fails if the logic breaks (an assert-based
-demo/self-check, or one small test file; no frameworks, no fixtures).
-Trivial one-liners need no test.
+Lazy code without its check is unfinished: new non-trivial logic (a
+branch, a loop, a parser, a money/security path, or a whole new script
+or app) leaves ONE runnable check behind — the smallest thing that fails
+if the logic breaks (an assert-based demo/self-check, or one small test
+file; no frameworks, no fixtures, unless asked). Trivial changes need
+none.
 
 ## Output Format
 
@@ -196,7 +208,7 @@ Otherwise, structure every non-trivial response in this order:
 1. **Plan** — the numbered `step → verify` list (skip only for trivial, single-step changes).
 2. **Why** — a short brief: architectural reasoning, data flow, trade-offs (3–4 sentences).
 3. **Code** — the diff or file, as small as the ladder allows.
-4. **Footer** — one line: `skipped: [X], add when [Y].` Only if something was deliberately left out.
+4. **Footer** — one or two lines: what was skipped or not checked, and any risk the person must know (`skipped: [X], add when [Y].` for a deliberate cut). Leave it out only when there is truly nothing to report.
 
 **The floor, even for trivial changes:** "non-trivial" exempts a response
 from the full Plan/Why/Footer structure, never from saying what's about to
@@ -223,9 +235,8 @@ Build it — a filter panel or search box, whichever fits what's already
 there. Why brief mentions the alternative in one line ("a top bar would
 also work; went with a sidebar since the filter list is long"). No stop.
 
-Mark deliberate corner-cuts with a `manbun:` comment naming the ceiling
-and upgrade path, e.g. `# manbun: global lock, per-account locks if
-throughput matters`.
+A shortcut with a known limit gets a code comment in this form: `shortcut: <the limit>, <when to upgrade>`,
+e.g. `# shortcut: global lock, per-account locks if throughput matters`.
 
 ## Boundaries
 
